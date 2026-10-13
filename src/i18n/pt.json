@@ -1,8 +1,8 @@
 {
   "mapsUrl": "https://maps.app.goo.gl/XPFdhSB6k3LhYxe8A",
   "meta": {
-    "title": "Marina de Faro (Doca de Faro) | Guia do Visitante, Estacionamento e O que Fazer",
-    "description": "Planeie a sua visita à Marina de Faro (Doca de Faro) no Algarve: estacionamento, passeios de barco pela Ria Formosa, passeios pela Cidade Velha, restauração à beira-mar e dicas de viagem."
+    "title": "Marina de Faro (Doca de Faro) | Como Chegar, Estacionamento e Visita",
+    "description": "Descubra a Marina de Faro, junto ao centro histórico. Saiba como chegar, onde estacionar, o que visitar nas proximidades e como explorar a Ria Formosa."
   },
   "common": {
     "changeLanguage": "Idioma",
@@ -52,6 +52,14 @@
       { "icon": "📍", "label": "Localização", "value": "Faro, Portugal" },
       { "icon": "🕒", "label": "Horário", "value": "Aberto 24h" },
       { "icon": "🏛", "label": "Tipo", "value": "Frente Marítima" }
+    ],
+    "services": [
+      { "icon": "🅿️", "label": "Estacionamento", "anchor": "#practical" },
+      { "icon": "🚻", "label": "Sanitários", "anchor": "#practical" },
+      { "icon": "🔌", "label": "Combustível e VE", "anchor": "#practical" },
+      { "icon": "🛒", "label": "Compras", "anchor": "#practical" },
+      { "icon": "🍽️", "label": "Restauração", "anchor": "#practical" },
+      { "icon": "🏨", "label": "Alojamento", "anchor": "#practical" }
     ]
   },
   "quickInfo": {
@@ -310,12 +318,12 @@
     "tipsTitle": "Dicas aos visitantes",
     "likes": ["Vista para o mar", "Perto do centro histórico", "Ambiente para caminhadas"],
     "tips": ["Sol forte no verão", "Mais visitantes à tarde"],
-    "sourcePrefix": "Avaliação e número de reviews sincronizados das avaliações de utilizadores do Google Maps · set 2026 · ",
+    "sourcePrefix": "Avaliação e número de reviews sincronizados das avaliações de utilizadores do Google Maps · out 2026 · ",
     "sourceLinkLabel": "Ver todas as avaliações no Google Maps",
-    "sourceStatement": "Sincronizado das avaliações de utilizadores do Google Maps, em set 2026; os direitos pertencem aos autores originais e ao Google Maps.",
+    "sourceStatement": "Sincronizado das avaliações de utilizadores do Google Maps, em out 2026; os direitos pertencem aos autores originais e ao Google Maps.",
     "sourceButton": "Ver todas as avaliações no Google Maps",
     "sourcesTitle": "Fontes",
-    "sourcesReview": "Avaliações · sincronizado set 2026"
+    "sourcesReview": "Avaliações · sincronizado out 2026"
   },
   "faq": {
     "title": "Perguntas Frequentes",

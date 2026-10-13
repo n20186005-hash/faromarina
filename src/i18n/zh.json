@@ -52,6 +52,14 @@
       { "icon": "📍", "label": "位置", "value": "葡萄牙 法鲁" },
       { "icon": "🕒", "label": "开放", "value": "全天开放" },
       { "icon": "🏛", "label": "类型", "value": "海滨" }
+    ],
+    "services": [
+      { "icon": "🅿️", "label": "停车指引", "anchor": "#practical" },
+      { "icon": "🚻", "label": "公共洗手间", "anchor": "#practical" },
+      { "icon": "🔌", "label": "加油充电", "anchor": "#practical" },
+      { "icon": "🛒", "label": "补给商超", "anchor": "#practical" },
+      { "icon": "🍽️", "label": "餐饮", "anchor": "#practical" },
+      { "icon": "🏨", "label": "住宿", "anchor": "#practical" }
     ]
   },
   "quickInfo": {
@@ -310,12 +318,12 @@
     "tipsTitle": "游客提醒",
     "likes": ["海景", "靠近老城区", "适合散步"],
     "tips": ["夏季日照强", "下午游客较多"],
-    "sourcePrefix": "评分与评价数同步自谷歌地图（Google Maps）用户评价 · 2026 年 9 月 · ",
+    "sourcePrefix": "评分与评价数同步自谷歌地图（Google Maps）用户评价 · 2026 年 10 月 · ",
     "sourceLinkLabel": "点击查看谷歌地图全部评价",
-    "sourceStatement": "同步自 Google 地图用户评价，同步时间 2026 年 9 月；版权归原作者与 Google 地图所有",
+    "sourceStatement": "同步自 Google 地图用户评价，同步时间 2026 年 10 月；版权归原作者与 Google 地图所有",
     "sourceButton": "在谷歌地图查看全部评价",
     "sourcesTitle": "资料来源",
-    "sourcesReview": "评价 · 同步时间 2026 年 9 月"
+    "sourcesReview": "评价 · 同步时间 2026 年 10 月"
   },
   "faq": {
     "title": "常见问题",

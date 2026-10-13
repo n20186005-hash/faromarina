@@ -52,6 +52,14 @@
       { "icon": "📍", "label": "Ubicación", "value": "Faro, Portugal" },
       { "icon": "🕒", "label": "Horario", "value": "Abierto 24 h" },
       { "icon": "🏛", "label": "Tipo", "value": "Frente marítimo" }
+    ],
+    "services": [
+      { "icon": "🅿️", "label": "Aparcamiento", "anchor": "#practical" },
+      { "icon": "🚻", "label": "Baños", "anchor": "#practical" },
+      { "icon": "🔌", "label": "Gasolina y VE", "anchor": "#practical" },
+      { "icon": "🛒", "label": "Compras", "anchor": "#practical" },
+      { "icon": "🍽️", "label": "Restaurantes", "anchor": "#practical" },
+      { "icon": "🏨", "label": "Alojamiento", "anchor": "#practical" }
     ]
   },
   "quickInfo": {
@@ -310,12 +318,12 @@
     "tipsTitle": "Consejos de los visitantes",
     "likes": ["Vistas al mar", "Cerca de la ciudad vieja", "Bueno para caminar"],
     "tips": ["Sol fuerte en verano", "Más concurrido por la tarde"],
-    "sourcePrefix": "Valoración y número de opiniones sincronizados desde las opiniones de Google Maps · sep 2026 · ",
+    "sourcePrefix": "Valoración y número de opiniones sincronizados desde las opiniones de Google Maps · oct 2026 · ",
     "sourceLinkLabel": "Ver todas las opiniones en Google Maps",
-    "sourceStatement": "Sincronizado desde las opiniones de Google Maps, sincronización sep 2026; los derechos de autor pertenecen a los autores originales y a Google Maps.",
+    "sourceStatement": "Sincronizado desde las opiniones de Google Maps, sincronización oct 2026; los derechos de autor pertenecen a los autores originales y a Google Maps.",
     "sourceButton": "Ver todas las opiniones en Google Maps",
     "sourcesTitle": "Fuentes",
-    "sourcesReview": "Opiniones · sincronizado sep 2026"
+    "sourcesReview": "Opiniones · sincronizado oct 2026"
   },
   "faq": {
     "title": "Preguntas frecuentes",

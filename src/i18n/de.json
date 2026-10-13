@@ -52,6 +52,14 @@
       { "icon": "📍", "label": "Ort", "value": "Faro, Portugal" },
       { "icon": "🕒", "label": "Öffnungszeiten", "value": "24 h geöffnet" },
       { "icon": "🏛", "label": "Typ", "value": "Wasserfront" }
+    ],
+    "services": [
+      { "icon": "🅿️", "label": "Parken", "anchor": "#practical" },
+      { "icon": "🚻", "label": "Toiletten", "anchor": "#practical" },
+      { "icon": "🔌", "label": "Tanken & E-Laden", "anchor": "#practical" },
+      { "icon": "🛒", "label": "Einkaufen", "anchor": "#practical" },
+      { "icon": "🍽️", "label": "Gastronomie", "anchor": "#practical" },
+      { "icon": "🏨", "label": "Unterkunft", "anchor": "#practical" }
     ]
   },
   "quickInfo": {
@@ -310,12 +318,12 @@
     "tipsTitle": "Besuchertipps",
     "likes": ["Meerblick", "Nahe der Altstadt", "Gut zum Spazieren"],
     "tips": ["Starke Sonne im Sommer", "Nachmittags voller"],
-    "sourcePrefix": "Bewertung und Bewertungsanzahl synchronisiert aus Google Maps Nutzerbewertungen · Sep 2026 · ",
+    "sourcePrefix": "Bewertung und Bewertungsanzahl synchronisiert aus Google Maps Nutzerbewertungen · Okt 2026 · ",
     "sourceLinkLabel": "Alle Bewertungen auf Google Maps ansehen",
-    "sourceStatement": "Synchronisiert aus Google Maps Nutzerbewertungen, Synchronisierung Sep 2026; Urheberrecht liegt bei den Originalautoren und Google Maps.",
+    "sourceStatement": "Synchronisiert aus Google Maps Nutzerbewertungen, Synchronisierung Okt 2026; Urheberrecht liegt bei den Originalautoren und Google Maps.",
     "sourceButton": "Alle Bewertungen auf Google Maps ansehen",
     "sourcesTitle": "Quellen",
-    "sourcesReview": "Bewertungen · synchronisiert Sep 2026"
+    "sourcesReview": "Bewertungen · synchronisiert Okt 2026"
   },
   "faq": {
     "title": "Häufig gestellte Fragen",

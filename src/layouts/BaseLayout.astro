@@ -10,12 +10,13 @@ interface Props {
   title: string;
   description: string;
   path?: string;
+  altLangs?: string[];
 }
 
-const { title, description, path = '' } = Astro.props;
+const { title, description, path = '', altLangs } = Astro.props;
 const lang = getLangFromUrl(Astro.url);
 const htmlLang = htmlLangAttr(lang);
-const alts = buildAlternates(path);
+const alts = buildAlternates(path, altLangs);
 const canonical = alts[lang] ?? alts.pt;
 const { messages } = getI18n(Astro.url);
 const attractionName = messages.header?.siteName ?? poi.name[lang] ?? poi.name.en;
@@ -54,11 +55,6 @@ const jsonLd = {
   ],
   isAccessibleForFree: true,
   sameAs: [poi.mapsUrl],
-  aggregateRating: {
-    '@type': 'AggregateRating',
-    ratingValue: poi.rating,
-    reviewCount: poi.reviews,
-  },
 };
 
 const civicLd = {
@@ -70,11 +66,6 @@ const civicLd = {
   description: description,
   url: canonical,
   image: siteConfig.baseUrl + poi.heroImage,
-  aggregateRating: {
-    '@type': 'AggregateRating',
-    ratingValue: poi.rating,
-    reviewCount: poi.reviews,
-  },
   address: {
     '@type': 'PostalAddress',
     streetAddress: poi.address,
@@ -114,7 +105,7 @@ const breadcrumbLd = {
     <link rel="icon" type="image/svg+xml" href="/icon.svg" />
     <link rel="apple-touch-icon" href="/icon.svg" />
     <link rel="canonical" href={canonical} />
-    {languagesList.map((l) => (
+    {(altLangs && altLangs.length ? altLangs : languagesList).map((l) => (
       <link rel="alternate" hreflang={l} href={alts[l]} />
     ))}
     <link rel="alternate" hreflang="x-default" href={alts.xDefault} />

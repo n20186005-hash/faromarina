@@ -1,8 +1,8 @@
 {
   "mapsUrl": "https://maps.app.goo.gl/XPFdhSB6k3LhYxe8A",
   "meta": {
-    "title": "Faro Marina (Doca de Faro) | Visitor Guide, Parking & Things to Do",
-    "description": "Plan your visit to Faro Marina (Doca de Faro) in the Algarve: parking, Ria Formosa boat tours, Old Town walks, waterfront dining and travel tips."
+    "title": "Faro Marina (Doca de Faro) | Parking, Directions & Visitor Guide",
+    "description": "Explore Faro Marina (Doca de Faro) in Portugal. Find directions, nearby parking, waterfront walks, Ria Formosa boat trips and tips for visiting Faro's Old Town."
   },
   "common": {
     "changeLanguage": "Language",
@@ -52,6 +52,14 @@
       { "icon": "📍", "label": "Location", "value": "Faro, Portugal" },
       { "icon": "🕒", "label": "Hours", "value": "Open 24h" },
       { "icon": "🏛", "label": "Type", "value": "Waterfront" }
+    ],
+    "services": [
+      { "icon": "🅿️", "label": "Parking", "anchor": "#practical" },
+      { "icon": "🚻", "label": "Restrooms", "anchor": "#practical" },
+      { "icon": "🔌", "label": "Fuel & EV", "anchor": "#practical" },
+      { "icon": "🛒", "label": "Supplies", "anchor": "#practical" },
+      { "icon": "🍽️", "label": "Dining", "anchor": "#practical" },
+      { "icon": "🏨", "label": "Stays", "anchor": "#practical" }
     ]
   },
   "quickInfo": {
@@ -310,12 +318,12 @@
     "tipsTitle": "Visitor tips",
     "likes": ["Sea views", "Close to the old town", "Good for walking"],
     "tips": ["Strong sun in summer", "Busier in the afternoon"],
-    "sourcePrefix": "Rating and review count synced from Google Maps user reviews · Sep 2026 · ",
+    "sourcePrefix": "Rating and review count synced from Google Maps user reviews · Oct 2026 · ",
     "sourceLinkLabel": "View all reviews on Google Maps",
-    "sourceStatement": "Synced from Google Maps user reviews, sync time Sep 2026; copyright belongs to the original authors and Google Maps.",
+    "sourceStatement": "Synced from Google Maps user reviews, sync time Oct 2026; copyright belongs to the original authors and Google Maps.",
     "sourceButton": "View all reviews on Google Maps",
     "sourcesTitle": "Sources",
-    "sourcesReview": "Reviews · synced Sep 2026"
+    "sourcesReview": "Reviews · synced Oct 2026"
   },
   "faq": {
     "title": "Frequently Asked Questions",

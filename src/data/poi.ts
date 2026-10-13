@@ -13,8 +13,8 @@ export const poi = {
   countryCode: 'PT',
 
   rating: 4.4,
-  reviews: 5258,
-  reviewSync: '2026-09',
+  reviews: 5297,
+  reviewSync: '2026-10',
 
   lat: 37.0154,
   lng: -7.9347,

@@ -22,13 +22,26 @@ import MapSection from '../../components/MapSection.astro';
 import Weather from '../../components/Weather.astro';
 import { getI18n, languagesList } from '../../i18n/ui';
 import { poi } from '../../data/poi';
+import { TOPICS } from '../../data/topics';
 
 export function getStaticPaths() {
   return languagesList.map((lang) => ({ params: { lang } }));
 }
 
-const { lang } = Astro.params as { lang: 'en' | 'pt' | 'zh' };
+const { lang } = Astro.params as { lang: (typeof languagesList)[number] };
 const { messages } = getI18n(Astro.url);
+
+// Localized heading/subheading for the homepage topic cross-links.
+const topicBoxLabels: Record<string, { title: string; sub: string }> = {
+  en: { title: 'Plan your visit', sub: 'Practical guides for parking, boating the Ria Formosa, and walking to the Old Town.' },
+  pt: { title: 'Planeie a sua visita', sub: 'Guias práticos para estacionar, navegar na Ria Formosa e caminhar até à Cidade Velha.' },
+  de: { title: 'Planen Sie Ihren Besuch', sub: 'Praktische Leitfäden zum Parken, Bootfahren in der Ria Formosa und Spazieren in die Altstadt.' },
+  es: { title: 'Planifique su visita', sub: 'Guías prácticas para aparcar, navegar por la Ria Formosa y caminar hasta el casco antiguo.' },
+  fr: { title: 'Préparez votre visite', sub: 'Guides pratiques pour se garer, naviguer dans la Ria Formosa et marcher jusqu’à la vieille ville.' },
+  nl: { title: 'Plan uw bezoek', sub: 'Praktische gidsen voor parkeren, varen door de Ria Formosa en wandelen naar de oude stad.' },
+  zh: { title: '规划您的行程', sub: '关于停车、Ria Formosa 乘船游与步行前往老城的实用指南。' },
+};
+const tb = topicBoxLabels[lang] ?? topicBoxLabels.en;
 
 const faqLd = (() => {
   const items = messages.faq?.items ?? [];
@@ -46,7 +59,7 @@ const faqLd = (() => {
 const amenityLd = {
   '@context': 'https://schema.org',
   '@type': 'TouristAttraction',
-  name: messages.header?.siteName ?? poi.name[lang] ?? poi.name.en,
+  name: messages.header?.siteName ?? poi.name[lang as keyof typeof poi.name] ?? poi.name.en,
   address: {
     '@type': 'PostalAddress',
     streetAddress: poi.address,
@@ -68,7 +81,6 @@ const amenityLd = {
   <script slot="head" type="application/ld+json" is:inline set:html={JSON.stringify(amenityLd)}></script>
   <Hero />
   <QuickInfo />
-  <Weather />
   <About />
   <History />
   <Ecology />
@@ -76,6 +88,24 @@ const amenityLd = {
   <ThingsTodo />
   <Amenities />
   <Transport />
+  <section class="section-shell">
+    <div class="max-w-6xl mx-auto px-4 py-14">
+      <h2 class="font-display text-2xl sm:text-3xl font-bold mb-2 text-center" style="color: var(--text-primary);">
+        {tb.title}
+      </h2>
+      <p class="text-center mb-8" style="color: var(--text-secondary);">
+        {tb.sub}
+      </p>
+      <div class="grid gap-4 sm:grid-cols-3">
+        {TOPICS.map((o) => (
+          <a href={`/${lang}/${o.slug[lang as keyof typeof o.slug]}/`} class="block rounded-2xl p-5 transition hover:opacity-90" style="background: var(--card-bg); border:1px solid var(--border-color); box-shadow: var(--shadow-card);">
+            <span class="font-semibold" style="color: var(--text-primary);">{o.title[lang as keyof typeof o.title] ?? o.title.en}</span>
+            <span class="block text-sm mt-1" style="color: var(--text-secondary);">{o.intro[lang as keyof typeof o.intro] ?? o.intro.en}</span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
   <NearbyPlaces />
   <FoodCulture />
   <BestTime />
@@ -83,6 +113,7 @@ const amenityLd = {
   <Itineraries />
   <Responsibility />
   <Gallery />
+  <Weather />
   <Reviews />
   <FAQ />
   <MapSection />

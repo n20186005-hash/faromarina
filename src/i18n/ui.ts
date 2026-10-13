@@ -39,13 +39,14 @@ export function getI18n(url: URL) {
   return { lang, messages, t };
 }
 
-export function buildAlternates(path = ''): Record<string, string> {
+export function buildAlternates(path = '', langs?: readonly string[]): Record<string, string> {
   const siteDomain = process.env.CURRENT_SITE_DOMAIN || 'faromarina.org';
   const base = `https://${siteDomain}`;
   const clean = path.replace(/^\/+/, '').replace(/\/+$/, '');
   const mk = (l: string) => `${base}/${l}/${clean ? clean + '/' : ''}`;
   const out: Record<string, string> = {};
-  for (const l of languagesList) out[l] = mk(l);
+  const list = langs && langs.length ? langs : languagesList;
+  for (const l of list) out[l] = mk(l);
   out.xDefault = mk('pt');
   return out;
 }

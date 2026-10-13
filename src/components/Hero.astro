@@ -6,6 +6,7 @@ const { lang, messages } = getI18n(Astro.url);
 const h = messages.hero;
 const facts = h.quickFacts ?? [];
 const mapsUrl = messages.mapsUrl ?? poi.mapsUrl;
+const services = h.services ?? [];
 ---
 
 <section id="overview" class="relative min-h-[84vh] sm:min-h-[88vh] flex items-center justify-center text-center overflow-hidden">
@@ -46,14 +47,7 @@ const mapsUrl = messages.mapsUrl ?? poi.mapsUrl;
     </div>
 
     <nav class="mt-9 flex flex-wrap items-stretch justify-center gap-2 max-w-3xl mx-auto" aria-label="Practical services">
-      {[
-        { icon: '🅿️', label: '停车指引', anchor: '#practical' },
-        { icon: '🚻', label: '公共洗手间', anchor: '#practical' },
-        { icon: '🔌', label: '加油/充电', anchor: '#practical' },
-        { icon: '🛒', label: '补给/商超', anchor: '#practical' },
-        { icon: '🍽️', label: '餐饮类型', anchor: '#practical' },
-        { icon: '🏨', label: '住宿分布', anchor: '#practical' },
-      ].map((b) => (
+      {services.map((b) => (
         <a
           href={b.anchor}
           class="flex flex-col items-center gap-1 rounded-xl px-3 py-2 min-w-[88px] text-white/90 hover:text-white transition"

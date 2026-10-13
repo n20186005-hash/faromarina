@@ -1,0 +1,132 @@
+---
+import { getI18n } from '../i18n/ui';
+import { TOPICS, type TopicContent } from '../data/topics';
+import { poi } from '../data/poi';
+
+interface Props {
+  topic: TopicContent;
+  lang: string;
+}
+
+const { topic, lang } = Astro.props;
+const { messages } = getI18n(Astro.url);
+const t = topic.title[lang as keyof typeof topic.title] ?? topic.title.en;
+const intro = topic.intro[lang as keyof typeof topic.intro] ?? topic.intro.en;
+const sections = topic.sections[lang as keyof typeof topic.sections] ?? topic.sections.en;
+const faq = topic.faq[lang as keyof typeof topic.faq] ?? topic.faq.en;
+
+const base = Astro.site ? Astro.site.origin : 'https://faromarina.org';
+const homeUrl = `${base}/${lang}/`;
+const topicSlug = topic.slug[lang as keyof typeof topic.slug] ?? topic.slug.en;
+const canonical = `${base}/${lang}/${topicSlug}/`;
+
+const labels: Record<string, { back: string; related: string; updated: string }> = {
+  en: { back: '← Back to Faro Marina guide', related: 'Related guides', updated: 'Information may change — verify key details (prices, timetables, services) with official sources before you travel.' },
+  pt: { back: '← Voltar ao guia da Marina de Faro', related: 'Guias relacionados', updated: 'A informação pode mudar — confirme os detalhes importantes (preços, horários, serviços) com fontes oficiais antes de viajar.' },
+  de: { back: '← Zurück zum Faro-Marina-Reiseführer', related: 'Verwandte Reiseführer', updated: 'Angaben können sich ändern — prüfen Sie wichtige Details (Preise, Fahrpläne, Angebote) vor der Reise bei offiziellen Quellen.' },
+  es: { back: '← Volver a la guía de la Marina de Faro', related: 'Guías relacionadas', updated: 'La información puede cambiar — confirme los detalles clave (precios, horarios, servicios) con fuentes oficiales antes de viajar.' },
+  fr: { back: '← Retour au guide de la Marina de Faro', related: 'Guides associés', updated: 'Les informations peuvent changer — vérifiez les détails importants (prix, horaires, services) auprès des sources officielles avant de voyager.' },
+  nl: { back: '← Terug naar de gids van de Marina de Faro', related: 'Gerelateerde gidsen', updated: 'Informatie kan veranderen — controleer belangrijke details (prijzen, dienstregelingen, diensten) bij officiële bronnen voor vertrek.' },
+  zh: { back: '← 返回法鲁码头指南', related: '相关指南', updated: '信息可能变动——出行前请通过官方来源核实关键细节（价格、时刻表、服务）。' },
+};
+const L = labels[lang] ?? labels.en;
+
+// Other topics in the same language (for cross-linking).
+const others = TOPICS.filter((x) => x !== topic);
+
+const faqLd = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: faq.map((it) => ({
+    '@type': 'Question',
+    name: it.q,
+    acceptedAnswer: { '@type': 'Answer', text: it.a },
+  })),
+};
+
+const breadcrumbLd = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: messages.header?.home ?? 'Home', item: homeUrl },
+    { '@type': 'ListItem', position: 2, name: t, item: canonical },
+  ],
+};
+
+const articleLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Article',
+  headline: t,
+  description: intro,
+  url: canonical,
+  inLanguage: { pt: 'pt-PT', zh: 'zh-CN', de: 'de-DE', es: 'es-ES', fr: 'fr-FR', nl: 'nl-NL', en: 'en' }[lang] ?? 'en',
+  publisher: {
+    '@type': 'Organization',
+    name: 'Faro Marina Guide',
+    url: base,
+  },
+  about: {
+    '@type': 'TouristAttraction',
+    name: poi.name[lang as keyof typeof poi.name] ?? poi.name.en,
+    '@id': `${base}/${lang}/#attraction`,
+  },
+};
+---
+
+<section class="section-shell">
+  <div class="max-w-3xl mx-auto px-4 py-14 sm:py-20">
+    <nav aria-label="Breadcrumb" class="text-xs mb-6" style="color: var(--text-muted);">
+      <a href={homeUrl} style="color: var(--color-ocean-600, #0369a1);">{messages.header?.home ?? 'Home'}</a>
+      <span aria-hidden="true"> › </span>
+      <span>{t}</span>
+    </nav>
+
+    <h1 class="font-display text-3xl sm:text-4xl font-bold mb-4" style="color: var(--text-primary);">{t}</h1>
+    <p class="text-base sm:text-lg mb-10" style="color: var(--text-secondary);">{intro}</p>
+
+    <div class="space-y-10">
+      {sections.map((s) => (
+        <div>
+          <h2 class="font-display text-xl sm:text-2xl font-semibold mb-3" style="color: var(--text-primary);">{s.heading}</h2>
+          <p class="leading-relaxed" style="color: var(--text-secondary);">{s.body}</p>
+        </div>
+      ))}
+    </div>
+
+    <p class="mt-10 text-sm rounded-2xl p-4" style="background: var(--section-alt); border:1px solid var(--border-color); color: var(--text-muted);">
+      {L.updated}
+    </p>
+
+    <div class="mt-12">
+      <h2 class="font-display text-xl sm:text-2xl font-semibold mb-5" style="color: var(--text-primary);">{L.related}</h2>
+      <div class="grid gap-4 sm:grid-cols-2">
+        {others.map((o) => (
+          <a href={`/${lang}/${o.slug[lang as keyof typeof o.slug] ?? o.slug.en}/`} class="block rounded-2xl p-5 transition hover:opacity-90" style="background: var(--card-bg); border:1px solid var(--border-color); box-shadow: var(--shadow-card);">
+            <span class="font-semibold" style="color: var(--text-primary);">{o.title[lang as keyof typeof o.title] ?? o.title.en}</span>
+            <span class="block text-sm mt-1" style="color: var(--text-secondary);">{o.intro[lang as keyof typeof o.intro] ?? o.intro.en}</span>
+          </a>
+        ))}
+      </div>
+    </div>
+
+    <div class="mt-12">
+      <h2 class="font-display text-xl sm:text-2xl font-semibold mb-5" style="color: var(--text-primary);">FAQ</h2>
+      <div class="space-y-3">
+        {faq.map((f) => (
+          <details class="rounded-2xl p-4" style="background: var(--card-bg); border:1px solid var(--border-color);">
+            <summary class="cursor-pointer font-medium" style="color: var(--text-primary);">{f.q}</summary>
+            <p class="mt-2 text-sm leading-relaxed" style="color: var(--text-secondary);">{f.a}</p>
+          </details>
+        ))}
+      </div>
+    </div>
+
+    <p class="mt-12 text-sm">
+      <a href={homeUrl} style="color: var(--color-ocean-600, #0369a1); font-weight:600;">{L.back}</a>
+    </p>
+  </div>
+</section>
+
+<script type="application/ld+json" is:inline set:html={JSON.stringify(breadcrumbLd)}></script>
+<script type="application/ld+json" is:inline set:html={JSON.stringify(faqLd)}></script>
+<script type="application/ld+json" is:inline set:html={JSON.stringify(articleLd)}></script>

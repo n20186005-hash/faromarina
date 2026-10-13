@@ -116,8 +116,9 @@ const UI: Record<Lang, Dict> = {
     tideHigh: '高潮',
     tideLow: '低潮',
     tideTomorrow: '明日',
-    tideLowTip: '低潮前后滩涂露出，适合赶海、海边徒步与观鸟',
-    tideHighTip: '高潮前后水位较高，适合下海戏水、乘船出海',
+    tideLowTip: '低潮前后滩涂露出，适合海边徒步与观鸟',
+    tideHighTip: '高潮前后水位较高，适合乘船出海与滨水观景',
+    sourceLabel: '天气与潮汐数据来源：Open-Meteo（开放气象接口）。页面会在你的浏览器中自动刷新为最新数据。',
   },
   en: {
     title: 'Live Weather & 7-Day Forecast',
@@ -144,8 +145,9 @@ const UI: Record<Lang, Dict> = {
     tideHigh: 'High',
     tideLow: 'Low',
     tideTomorrow: 'Tomorrow',
-    tideLowTip: 'Around low tide the flats are exposed — great for beachcombing, shore walks and birdwatching',
-    tideHighTip: 'Around high tide the water is deeper — great for swimming and boat trips',
+    tideLowTip: 'Around low tide the flats are exposed — great for shore walks and birdwatching',
+    tideHighTip: 'Around high tide the water is deeper — good for boat trips and waterfront views',
+    sourceLabel: 'Weather & tide data: Open-Meteo (open weather API). The page refreshes live in your browser.',
   },
   pt: {
     title: 'Tempo ao Vivo e Previsão de 7 Dias',
@@ -172,8 +174,9 @@ const UI: Record<Lang, Dict> = {
     tideHigh: 'Maré alta',
     tideLow: 'Maré baixa',
     tideTomorrow: 'Amanhã',
-    tideLowTip: 'Perto da baixa-mar os areais ficam expostos — ideal para recolher conchas, caminhar na praia e observar aves',
-    tideHighTip: 'Perto da preia-mar a água está mais alta — ideal para nadar e passeios de barco',
+    tideLowTip: 'Perto da baixa-mar os areais ficam expostos — ideal para caminhar na praia e observar aves',
+    tideHighTip: 'Perto da preia-mar a água está mais alta — boa para passeios de barco e vistas da frente de rio',
+    sourceLabel: 'Dados meteorológicos e de maré: Open-Meteo (API meteorológica aberta). A página atualiza ao vivo no navegador.',
   },
 };
 
@@ -242,11 +245,7 @@ const RULES: Record<Lang, Dict> = {
     actClearOutdoor: '天气晴好，适合户外游览，看日出日落风景',
     actCloudyPhoto: '光线柔和，很适合拍照；无暴晒，适合长时间户外逛游',
     actFogNoView: '能见度低，不适合观景看海看山',
-    actBeachGood: '海况平稳、天气舒适，适合海边散步、赶海与下海戏水',
-    actBeachAvoidWaves: '浪高偏大，下海戏水需谨慎，留意安全警示',
-    actBeachSwimWarm: '海水温暖，适合下海游泳、戏水，注意防晒',
-    actBeachSwimCool: '海水偏凉，下海注意保暖，儿童与体弱者请谨慎',
-    actBeachSwimCold: '海水较冷，不宜长时间下水，岸边观景更舒适',
+    actMarinaCalm: '海况平稳、天气舒适，适合滨水散步与乘船游览',
 
     outLightBreathable: '建议穿轻薄透气衣物，注意防暑',
     outNonSlip: '穿防滑鞋，路面湿滑',
@@ -281,11 +280,7 @@ const RULES: Record<Lang, Dict> = {
     actClearOutdoor: 'Clear skies — great for outdoor sightseeing and sunrise/sunset views',
     actCloudyPhoto: 'Soft light — great for photos and long outdoor strolls without harsh sun',
     actFogNoView: 'Low visibility — not a good day for sea or mountain views',
-    actBeachGood: 'Calm seas and pleasant weather — good for a seaside walk, beachcombing and a swim',
-    actBeachAvoidWaves: 'Choppy seas — be cautious if entering the water and watch for safety flags',
-    actBeachSwimWarm: 'The sea is warm — good for swimming and a dip; mind the sun',
-    actBeachSwimCool: 'The sea is cool — take care if you swim; caution for children and the less resilient',
-    actBeachSwimCold: 'The sea is cold — avoid long swims; enjoy the view from shore',
+    actMarinaCalm: 'Calm seas and pleasant weather — a good time for a waterfront walk and a boat trip',
 
     outLightBreathable: 'Wear light, breathable clothing and guard against heat',
     outNonSlip: 'Wear non-slip shoes — surfaces are slippery',
@@ -320,11 +315,7 @@ const RULES: Record<Lang, Dict> = {
     actClearOutdoor: 'Céu limpo — ideal para passeios ao ar livre e vistas de nascer/pôr do sol',
     actCloudyPhoto: 'Luz suave — ótimo para fotos e longos passeios sem sol forte',
     actFogNoView: 'Visibilidade baixa — não é bom dia para vistas de mar ou serra',
-    actBeachGood: 'Mar calmo e tempo agradável — bom para caminhar na praia, recolher conchas e nadar',
-    actBeachAvoidWaves: 'Mar agitado — tenha cuidado se entrar na água e observe os avisos de segurança',
-    actBeachSwimWarm: 'O mar está quente — bom para nadar e mergulhar; cuide do sol',
-    actBeachSwimCool: 'O mar está fresco — tenha cuidado ao nadar; cautela com crianças e pessoas sensíveis',
-    actBeachSwimCold: 'O mar está frio — evite banhos prolongados; aprecie a vista da margem',
+    actMarinaCalm: 'Mar calmo e tempo agradável — bom para uma caminhada na frente de rio e um passeio de barco',
 
     outLightBreathable: 'Use roupa leve e arejada e proteja-se do calor',
     outNonSlip: 'Use calçado antiderrapante — o piso está escorregadio',
@@ -520,19 +511,14 @@ export function getAdvice(w: TodayWeather): Advice {
     items.push('itemMask');
   }
 
-  // ---- BEACH / MARINA scenario (seaside-specific) ----
-  // Only surface relaxed beach tips when conditions are not already severe.
+  // ---- MARINA / WATERFRONT scenario (no swimming advice) ----
+  // Faro Marina is a mooring/waterfront area, not a beach. We avoid implying the
+  // yacht-basin waters are safe for swimming, so relaxed beach/swim tips are
+  // intentionally omitted. We only surface a general calm-seas note useful for
+  // walking the promenade and boat trips.
   if (!severe) {
     const calmSea = w.windBeaufort <= 4 && (w.category === 'clear' || w.category === 'cloudy');
-    if (calmSea && w.tempMax >= 15) activities.push('actBeachGood');
-    if (typeof w.seaTemp === 'number') {
-      if (w.seaTemp >= 20) activities.push('actBeachSwimWarm');
-      else if (w.seaTemp >= 16) activities.push('actBeachSwimCool');
-      else activities.push('actBeachSwimCold');
-    }
-  }
-  if (typeof w.waveHeight === 'number' && w.waveHeight >= 1.2) {
-    activities.push('actBeachAvoidWaves');
+    if (calmSea && w.tempMax >= 15) activities.push('actMarinaCalm');
   }
 
   const uniq = (a: string[]) => Array.from(new Set(a));

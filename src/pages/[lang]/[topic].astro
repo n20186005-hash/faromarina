@@ -1,0 +1,27 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import TopicPage from '../../components/TopicPage.astro';
+import { TOPICS, findTopic, TOPIC_LANGS } from '../../data/topics';
+
+export function getStaticPaths() {
+  const out: { params: { lang: string; topic: string } }[] = [];
+  for (const lang of TOPIC_LANGS) {
+    for (const topic of TOPICS) {
+      out.push({ params: { lang, topic: topic.slug[lang] } });
+    }
+  }
+  return out;
+}
+
+const { lang, topic: slug } = Astro.params as { lang: string; topic: string };
+const topic = findTopic(lang, slug);
+if (!topic) return Astro.redirect(`/${lang}/`);
+
+const title = topic.title[lang as keyof typeof topic.title] ?? topic.title.en;
+const description = topic.intro[lang as keyof typeof topic.intro] ?? topic.intro.en;
+const path = `/${lang}/${slug}`;
+---
+
+<BaseLayout title={title} description={description} path={path}>
+  <TopicPage topic={topic} lang={lang} />
+</BaseLayout>

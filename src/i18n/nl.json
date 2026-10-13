@@ -52,6 +52,14 @@
       { "icon": "📍", "label": "Locatie", "value": "Faro, Portugal" },
       { "icon": "🕒", "label": "Openingstijden", "value": "24 uur open" },
       { "icon": "🏛", "label": "Type", "value": "Waterfront" }
+    ],
+    "services": [
+      { "icon": "🅿️", "label": "Parkeren", "anchor": "#practical" },
+      { "icon": "🚻", "label": "Toiletten", "anchor": "#practical" },
+      { "icon": "🔌", "label": "Brandstof & EV", "anchor": "#practical" },
+      { "icon": "🛒", "label": "Boodschappen", "anchor": "#practical" },
+      { "icon": "🍽️", "label": "Eetgelegenheden", "anchor": "#practical" },
+      { "icon": "🏨", "label": "Overnachting", "anchor": "#practical" }
     ]
   },
   "quickInfo": {
@@ -310,12 +318,12 @@
     "tipsTitle": "Tips van bezoekers",
     "likes": ["Zeezicht", "Dicht bij de oude stad", "Fijn om te wandelen"],
     "tips": ["Felle zon in de zomer", "Drukker in de middag"],
-    "sourcePrefix": "Beoordeling en aantal beoordelingen gesynchroniseerd vanuit Google Maps-beoordelingen · sep 2026 · ",
+    "sourcePrefix": "Beoordeling en aantal beoordelingen gesynchroniseerd vanuit Google Maps-beoordelingen · okt 2026 · ",
     "sourceLinkLabel": "Alle beoordelingen op Google Maps bekijken",
-    "sourceStatement": "Gesynchroniseerd vanuit Google Maps-beoordelingen, synchronisatie sep 2026; auteursrecht berust bij de oorspronkelijke auteurs en Google Maps.",
+    "sourceStatement": "Gesynchroniseerd vanuit Google Maps-beoordelingen, synchronisatie okt 2026; auteursrecht berust bij de oorspronkelijke auteurs en Google Maps.",
     "sourceButton": "Alle beoordelingen op Google Maps bekijken",
     "sourcesTitle": "Bronnen",
-    "sourcesReview": "Beoordelingen · gesynchroniseerd sep 2026"
+    "sourcesReview": "Beoordelingen · gesynchroniseerd okt 2026"
   },
   "faq": {
     "title": "Veelgestelde vragen",
