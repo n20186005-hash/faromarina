@@ -9,10 +9,20 @@ export function getStaticPaths() {
 }
 
 const { lang } = Astro.params;
+const weatherPrivacy = {
+  "pt": "Ao abrir os links, você será encaminhado aos órgãos oficiais de meteorologia e marés. Este site não solicita esses dados automaticamente.",
+  "en": "These links open official weather and tide services. This site does not request this data automatically.",
+  "zh": "点击链接后会前往官方气象或潮汐网站。本站不会自动请求这些数据。",
+  "es": "Estos enlaces abren servicios oficiales de meteorología y mareas. Este sitio no solicita estos datos automáticamente.",
+  "de": "Die Links führen zu amtlichen Wetter- und Gezeitendiensten. Diese Website ruft diese Daten nicht automatisch ab.",
+  "fr": "Ces liens ouvrent les services officiels de météo et de marées. Ce site ne demande pas automatiquement ces données.",
+  "nl": "Deze links openen officiële weer- en getijdendiensten. Deze website vraagt deze gegevens niet automatisch op."
+};
 const doc = (legal[lang] ?? legal.en).privacy;
 const messages = (await import(`../../i18n/${lang}.json`)).default;
 ---
 
 <BaseLayout title={`${doc.title} · ${messages.footer.siteName}`} description={doc.title} path="privacy-policy">
   <LegalPage doc={doc} />
+  <p data-weather-privacy class="mt-4">{weatherPrivacy[lang as keyof typeof weatherPrivacy] ?? weatherPrivacy.pt}</p>
 </BaseLayout>
