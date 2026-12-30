@@ -23,6 +23,8 @@ import Weather from '../../components/Weather.astro';
 import { getI18n, languagesList } from '../../i18n/ui';
 import { poi } from '../../data/poi';
 import { TOPICS } from '../../data/topics';
+import { travelMapSlug } from '../../data/travel-map';
+import { travelMapContent } from '../../data/travel-map-content';
 
 export function getStaticPaths() {
   return languagesList.map((lang) => ({ params: { lang } }));
@@ -42,6 +44,7 @@ const topicBoxLabels: Record<string, { title: string; sub: string }> = {
   zh: { title: '规划您的行程', sub: '关于停车、Ria Formosa 乘船游与步行前往老城的实用指南。' },
 };
 const tb = topicBoxLabels[lang] ?? topicBoxLabels.en;
+const travelMap = travelMapContent[lang];
 
 const faqLd = (() => {
   const items = messages.faq?.items ?? [];
@@ -104,6 +107,10 @@ const amenityLd = {
           </a>
         ))}
       </div>
+      <a href={`/${lang}/${travelMapSlug}/`} class="block mt-4 rounded-2xl p-5 transition hover:opacity-90" style="background: var(--card-bg); border:1px solid var(--border-color); box-shadow: var(--shadow-card);">
+        <span class="font-semibold" style="color: var(--text-primary);">{travelMap.heading}</span>
+        <span class="block text-sm mt-1" style="color: var(--text-secondary);">{travelMap.description}</span>
+      </a>
     </div>
   </section>
   <NearbyPlaces />

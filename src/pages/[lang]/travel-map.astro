@@ -1,0 +1,230 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { siteConfig } from '../../config';
+import { getI18n, htmlLangAttr, languagesList } from '../../i18n/ui';
+import { TOPICS } from '../../data/topics';
+import { mapRoutes, mapSources, routeIds, travelMapSlug } from '../../data/travel-map';
+import { travelMapContent } from '../../data/travel-map-content';
+
+export function getStaticPaths() {
+  return languagesList.map((lang) => ({ params: { lang } }));
+}
+
+const lang = Astro.params.lang as (typeof languagesList)[number];
+const guide = travelMapContent[lang];
+const { messages } = getI18n(Astro.url);
+const path = "/" + lang + "/" + travelMapSlug + "/";
+const article = {
+  '@context': 'https://schema.org',
+  '@type': 'Article',
+  headline: guide.heading,
+  description: guide.description,
+  inLanguage: htmlLangAttr(lang),
+  url: siteConfig.baseUrl + path,
+  publisher: { '@type': 'Organization', name: siteConfig.name, url: siteConfig.baseUrl },
+  about: { '@type': 'Place', name: 'Faro, Algarve, Portugal' },
+};
+const faq = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: guide.faq.map(({ question, answer }) => ({
+    '@type': 'Question',
+    name: question,
+    acceptedAnswer: { '@type': 'Answer', text: answer },
+  })),
+};
+const heritageTopic = TOPICS.find((topic) => topic.slug.en === 'old-town-walk');
+const boatTopic = TOPICS.find((topic) => topic.slug.en === 'boat-trips');
+const parkingTopic = TOPICS.find((topic) => topic.slug.en === 'parking');
+---
+
+<BaseLayout title={guide.title} description={guide.description} path={travelMapSlug} articlePage>
+  <script slot="head" type="application/ld+json" is:inline set:html={JSON.stringify(article)}></script>
+  <script slot="head" type="application/ld+json" is:inline set:html={JSON.stringify(faq)}></script>
+
+  <article class="travel-map">
+    <a class="home-link" href={'/' + lang + '/'}>← {messages.header.home}</a>
+    <h1>{guide.heading}</h1>
+    <p class="intro">{guide.intro}</p>
+    <figure class="map-panel">
+      <div class="map-art">
+        <svg viewBox="0 0 560 480" width="560" height="480" role="img" aria-labelledby="map-title map-description">
+          <title id="map-title">{guide.map.area}</title>
+          <desc id="map-description">{guide.caption}. {routeIds.map((id) => guide.routes[id].name).join(' · ')}</desc>
+          <rect width="560" height="480" fill="#eaf6f8"/>
+          <path d="M0 0H560V179Q528 192 507 202T461 226Q435 232 419 251T355 270Q321 277 298 290T232 297Q199 303 177 299T125 304Q88 308 68 319T0 328Z" fill="#f7edcf"/>
+          <path d="M0 328Q48 333 77 322T137 312Q157 305 177 313T223 312Q246 301 281 306T326 290Q348 278 389 281T443 255Q471 243 496 243T560 214V199Q523 220 497 221T445 235Q423 238 411 252T359 271Q326 268 294 289T231 298Q208 302 185 299T130 305Q95 306 70 319T0 326Z" fill="#a4bf9c"/>
+          <path d="M0 365Q37 356 67 357T144 341Q162 334 177 337L168 348Q143 354 122 358T72 369Q31 369 0 378Z M182 392Q213 386 246 378T313 362L328 371Q303 386 262 399T219 429Q201 427 184 413Z M342 352Q365 344 396 337T464 309Q514 288 560 276V291Q512 304 464 327T407 349Q379 360 350 367Z" fill="#f3d79c" stroke="#c59c63" stroke-width="1.5"/>
+          <path d="M10 345Q57 340 90 334T153 321 M315 339Q356 324 400 318T476 286T545 256 M55 420Q85 410 110 412 M306 422Q339 410 370 409 M399 440Q430 428 462 429 M15 450Q52 442 77 444" fill="none" stroke="#9fc5ca" stroke-width="2" stroke-linecap="round"/>
+          <path d="M0 76Q82 27 172 57T274 32M0 113Q76 64 162 85T237 77M30 138Q82 100 137 110M376 36Q433 56 488 31T560 25M389 62Q444 79 489 61T560 54M406 88Q450 103 498 89T560 86M422 113Q480 128 560 108" fill="none" stroke="#d9caa5" stroke-width="2"/>
+          <path d="M96 224h19m-10-8v26m-16-6h30m90-82h26m-16-8v29m-16-11h36m120 16h33m-20-8v27m-18-9h34" fill="none" stroke="#d5c19b" stroke-width="2" stroke-linecap="round"/>
+          <g fill="#273f45" font-family="system-ui, sans-serif" font-weight="700">
+            <path d="M40 64V36M32 47l8-11 8 11" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            <text x="40" y="85" text-anchor="middle" font-size="13">{guide.map.north}</text>
+            <text x="251" y="51" text-anchor="end" font-size="19">{guide.map.estoi}</text>
+            <text x="69" y="201" font-size="21">{guide.map.faro}</text>
+            <text x="452" y="138" text-anchor="middle" font-size="17">{guide.map.marim}</text>
+            <text x="314" y="322" text-anchor="middle" font-size="17">{guide.map.lagoon}</text>
+            <text x="382" y="405" text-anchor="middle" font-size="19">{guide.map.ocean}</text>
+          </g>
+          {routeIds.map((id) => {
+            const { prefix, color, points } = mapRoutes[id];
+            return (
+              <g aria-hidden="true">
+                <polyline points={points.map((p) => p.join(',')).join(' ')} fill="none" stroke={color} stroke-width="4" stroke-dasharray="5 5" stroke-linecap="round" stroke-linejoin="round"/>
+                {points.map(([x, y], index) => (
+                  <g transform={'translate(' + x + ' ' + y + ')'}>
+                    <circle r="13" fill={color} stroke="#fff" stroke-width="2"/>
+                    <text y="4" fill="#fff" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" font-weight="700">{prefix}{index + 1}</text>
+                  </g>
+                ))}
+              </g>
+            );
+          })}
+        </svg>
+        <figcaption>{guide.caption}</figcaption>
+      </div>
+      <ul class="legend">
+        {routeIds.map((id) => (
+          <li>
+            <a href={'#' + id}>
+              <span class="key" style={'--route-color:' + mapRoutes[id].color} aria-hidden="true">{mapRoutes[id].prefix}</span>
+              <span>{guide.routes[id].name}<small>{guide.routes[id].time}</small></span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </figure>
+
+    {routeIds.map((id) => {
+      const route = guide.routes[id];
+      const related = id === 'heritage' ? heritageTopic : id === 'coast' ? boatTopic : id === 'countryside' ? parkingTopic : undefined;
+      return (
+        <section class="route" id={id} aria-labelledby={'heading-' + id} style={'--route-color:' + mapRoutes[id].color}>
+          <h2 id={'heading-' + id}><span class="key" aria-hidden="true">{mapRoutes[id].prefix}</span> {route.name}</h2>
+          <p class="trip-time">{route.time}</p>
+          <p>{route.intro}</p>
+          <ol class="stops" role="list">
+            {route.stops.map((stop, index) => (
+              <li>
+                <span class="key">{mapRoutes[id].prefix}{index + 1}</span>
+                <div>
+                  <h3>{stop.name}</h3>
+                  <p class="visit-time">{guide.labels.visitMinutes} · {stop.minutes}</p>
+                  <p>{stop.detail}</p>
+                </div>
+              </li>
+            ))}
+          </ol>
+          <p class="route-advice">{route.advice}</p>
+          <ul class="source-links" aria-label={guide.labels.sources}>
+            {route.sources.map((label, index) => (
+              <li><a href={mapSources[id][index]}>{label}</a></li>
+            ))}
+            {related && <li><a href={'/' + lang + '/' + related.slug[lang] + '/'}>{related.title[lang]}</a></li>}
+          </ul>
+        </section>
+      );
+    })}
+
+    <section class="route" aria-labelledby="trip-tips">
+      <h2 id="trip-tips">{guide.labels.tips}</h2>
+      <ul class="tips">
+        {guide.tips.map((tip) => <li>{tip}</li>)}
+      </ul>
+      <ul class="source-links" aria-label={guide.labels.sources}>
+        {guide.sources.map((label, index) => <li><a href={mapSources.general[index]}>{label}</a></li>)}
+      </ul>
+    </section>
+
+    <section class="route" aria-labelledby="map-faq">
+      <h2 id="map-faq">{guide.labels.faq}</h2>
+      {guide.faq.map(({ question, answer }) => (
+        <details>
+          <summary>{question}</summary>
+          <p>{answer}</p>
+        </details>
+      ))}
+    </section>
+  </article>
+</BaseLayout>
+
+<style>
+  .travel-map {
+    width: min(100%, 68rem);
+    margin-inline: auto;
+    padding: clamp(1.5rem, 5vw, 4.5rem) clamp(1rem, 4vw, 2.5rem);
+    overflow-wrap: anywhere;
+    font-size: 1rem;
+  }
+  .home-link { display: inline-flex; align-items: center; min-height: 48px; }
+  h1, h2 { font-family: var(--font-display); font-weight: 700; line-height: 1.15; }
+  h1 { font-size: clamp(2rem, 5vw, 3.6rem); max-width: 23ch; margin: .35rem 0 1rem; }
+  .intro { max-width: 68ch; font-size: 1.125rem; color: var(--text-secondary); }
+  .map-panel {
+    margin: 2rem 0 2.75rem;
+    padding: clamp(.75rem, 2.5vw, 1.25rem);
+    border: 1px solid var(--border-color);
+    border-radius: 1rem;
+    background: var(--section-bg);
+    display: grid;
+    gap: 1rem;
+  }
+  .map-art { min-width: 0; }
+  svg { display: block; width: 100%; height: auto; border-radius: .65rem; color: #273f45; }
+  figcaption { margin-top: .5rem; color: var(--text-secondary); }
+  .legend { display: grid; align-content: center; gap: .5rem; }
+  .legend a {
+    display: flex;
+    align-items: center;
+    min-height: 48px;
+    gap: .65rem;
+    padding: .55rem .65rem;
+    border: 1px solid var(--border-color);
+    border-radius: .65rem;
+    color: var(--text-primary);
+    background: var(--card-bg);
+    font-size: 1rem;
+    font-weight: 700;
+  }
+  .legend small { display: block; color: var(--text-secondary); font-size: 1rem; font-weight: 400; }
+  .key {
+    display: inline-grid;
+    place-items: center;
+    flex: 0 0 auto;
+    min-width: 2rem;
+    padding: .25rem .35rem;
+    border-radius: .4rem;
+    background: var(--route-color, #075985);
+    color: #fff;
+    font: 700 1rem/1.3 system-ui, sans-serif;
+  }
+  .route { max-width: 54rem; margin-top: 2rem; padding-top: 1.5rem; border-top: 1px solid var(--border-color); scroll-margin-top: 6rem; }
+  .route h2 { display: flex; align-items: baseline; gap: .55rem; font-size: clamp(1.55rem, 3vw, 2.15rem); }
+  .trip-time, .visit-time { color: var(--text-secondary); margin: .35rem 0; }
+  .trip-time { font-weight: 700; }
+  .stops { display: grid; gap: .65rem; margin: 1rem 0; list-style: none; }
+  .stops li { display: flex; gap: .65rem; align-items: start; padding: .85rem; background: var(--section-bg); border-radius: .65rem; }
+  .stops h3 { font-size: 1.125rem; font-weight: 700; }
+  .route-advice { margin-top: .75rem; font-weight: 600; }
+  .source-links { display: grid; gap: .35rem; margin-top: .625rem; }
+  .source-links a {
+    display: flex;
+    align-items: center;
+    min-height: 48px;
+    padding: .45rem .65rem;
+    border: 1px solid var(--border-color);
+    border-radius: .4rem;
+  }
+  .source-links a, .home-link, .legend a:hover { text-decoration: underline; text-underline-offset: .2em; }
+  .travel-map :is(a, summary):focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+  .tips { padding-left: 1.35rem; list-style: disc; margin-top: .7rem; }
+  .tips li { margin-bottom: .5rem; }
+  details { margin-top: .6rem; border: 1px solid var(--border-color); border-radius: .55rem; padding-inline: .85rem; }
+  summary { padding-block: .75rem; min-height: 48px; cursor: pointer; font-weight: 700; }
+  details p { padding-bottom: .8rem; }
+  @media (min-width: 45rem) {
+    .map-panel { grid-template-columns: minmax(0, 1.65fr) minmax(0, 1fr); }
+    .source-links { display: flex; flex-wrap: wrap; }
+  }
+</style>
